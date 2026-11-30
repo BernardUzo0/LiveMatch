@@ -1,73 +1,106 @@
-
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import { readFileSync } from "node:fs";
+
+import Creator from "./models/Creator.js";
+import { connectDB } from "./connectDB.js";
 import { recommend } from "../scripts/recommend.mjs";
 
 const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
 app.use(cors({ origin: "http://localhost:5173" }));
 app.use(express.json());
 
-// Load the synthetic creator dataset
-const creators = JSON.parse(
-  readFileSync(
-    new URL("../data/livematch_synthetic_200_creators.json", import.meta.url),
-    "utf8"
-  )
-);
+// Health check
+app.get("/api/health", async (req, res) => {
+  try {
+    const creatorCount = await Creator.countDocuments();
 
-// Check whether the backend is working
-app.get("/api/health", (req, res) => {
-  res.json({
-    status: "ok",
-    app: "LiveMatch",
-    creatorCount: creators.length
-  });
+    res.json({
+      status: "ok",
+      app: "LiveMatch",
+      creatorCount
+    });
+  } catch (error) {
+    res.status(500).json({ error: "Database unavailable" });
+  }
 });
 
-// Return creator profiles
-app.get("/api/creators", (req, res) => {
-  res.json(creators);
+// Retrieve all creator profiles
+app.get("/api/creators", async (req, res) => {
+  try {
+    const creators = await Creator.find()
+      .select("-_id -__v")
+      .lean();
+
+    res.json(creators);
+  } catch (error) {
+    res.status(500).json({ error: "Could not load creators" });
+  }
 });
 
-// Calculate ranked creator recommendations
-app.get("/api/recommendations/:creatorId", (req, res) => {
-  const creator = creators.find(
-    (item) => item.creatorId === req.params.creatorId
-  );
+// Generate recommendations for a creator
+app.get("/api/recommendations/:creatorId", async (req, res) => {
+  try {
+    const creator = await Creator.findOne({
+      creatorId: req.params.creatorId
+    }).lean();
 
-  if (!creator) {
-    return res.status(404).json({
-      error: "Creator not found"
+    if (!creator) {
+      return res.status(404).json({
+        error: "Creator not found"
+      });
+    }
+
+    const creators = await Creator.find({
+      discoveryOptIn: true
+    }).lean();
+
+    const method =
+      req.query.method === "jaccard" ? "jaccard" : "weighted";
+
+    const matches = recommend(
+      creator,
+      creators,
+      method,
+      5
+    );
+
+    const profiles = new Map(
+      creators.map((profile) => [
+        profile.creatorId,
+        profile
+      ])
+    );
+
+    const results = matches.map((match) => ({
+      ...match,
+      displayName: profiles.get(match.creatorId)?.displayName,
+      contentType: profiles.get(match.creatorId)?.contentType
+    }));
+
+    res.json({
+      creatorId: creator.creatorId,
+      method,
+      matches: results
+    });
+  } catch (error) {
+    console.error("Recommendation error:", error.message);
+    res.status(500).json({
+      error: "Could not generate recommendations"
     });
   }
+});
 
-  const method =
-    req.query.method === "jaccard" ? "jaccard" : "weighted";
+// Start only after connecting to MongoDB
+try {
+  await connectDB();
 
-  const matches = recommend(creator, creators, method, 5).map(
-    (match) => {
-      const profile = creators.find(
-        (item) => item.creatorId === match.creatorId
-      );
-
-      return {
-        ...match,
-        displayName: profile?.displayName,
-        contentType: profile?.contentType
-      };
-    }
-  );
-
-  res.json({
-    creatorId: creator.creatorId,
-    method,
-    matches
+  app.listen(PORT, () => {
+    console.log(`LiveMatch running on http://localhost:${PORT}`);
   });
-});
-
-app.listen(PORT, () => {
-  console.log(`LiveMatch backend running at http://localhost:${PORT}`);
-});
+} catch (error) {
+  console.error("Startup failed:", error.message);
+  process.exit(1);
+}
