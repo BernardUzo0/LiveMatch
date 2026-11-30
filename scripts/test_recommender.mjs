@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {jaccard,scorePair,recommend} from './recommend.mjs';
+import {localToUtc,scheduleScore} from './schedules.mjs';
+const rows=JSON.parse(fs.readFileSync(new URL('../data/livematch_synthetic_200_creators.json',import.meta.url)));
+assert.equal(rows.length,200);
+assert.deepEqual(rows.reduce((a,x)=>(a[x.contentType]=(a[x.contentType]||0)+1,a),{}),{gaming:70,irl:70,mixed:60});
+assert.equal(jaccard(['a','b'],['b','c']),1/3);
+assert.equal(jaccard([],[]),0);
+assert.equal(jaccard(['X'],['x']),1);
+// November 16, 2026: Dublin is 5 hours ahead of New York.
+const a={timeZone:'Europe/Dublin',weeklyAvailability:[{dayOfWeek:0,startLocal:'19:00',endLocal:'22:00'}]};
+const b={timeZone:'America/New_York',weeklyAvailability:[{dayOfWeek:0,startLocal:'14:00',endLocal:'17:00'}]};
+assert.equal(localToUtc('2026-11-16','19:00','Europe/Dublin'),Date.parse('2026-11-16T19:00:00Z'));
+assert.equal(localToUtc('2026-11-16','14:00','America/New_York'),Date.parse('2026-11-16T19:00:00Z'));
+assert.equal(scheduleScore(a,b),1);
+assert.equal(scheduleScore(a,{...b, weeklyAvailability:[]}),0);
+assert.throws(()=>localToUtc('2026-03-29','01:30','Europe/Dublin'),/Nonexistent local time/);
+const matches=recommend(rows[0],rows,'weighted',5);
+assert.equal(matches.length,5);
+assert.ok(matches.every(x=>x.creatorId!==rows[0].creatorId && x.score>=0 && x.score<=1));
+for(let i=1;i<matches.length;i++) assert.ok(matches[i-1].score>=matches[i].score);
+console.log('PASS: dataset, Jaccard, weighted ranking, timezone/DST and overlap tests');
