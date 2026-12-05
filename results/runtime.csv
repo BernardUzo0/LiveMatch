@@ -1,0 +1,7 @@
+candidate_count,method,median_ms
+"50","jaccard","0.037"
+"50","weighted","56.264"
+"100","jaccard","0.077"
+"100","weighted","100.176"
+"200","jaccard","0.169"
+"200","weighted","169.055"

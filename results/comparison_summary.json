@@ -1,0 +1,74 @@
+{
+  "dataset": "200 synthetic profiles",
+  "scheduleReferenceMonday": "2026-11-16",
+  "queryCount": 6,
+  "topK": 5,
+  "weights": {
+    "defaultWeights": {
+      "content": 0.3,
+      "schedule": 0.25,
+      "audience": 0.2,
+      "language": 0.15,
+      "collab": 0.1
+    },
+    "withoutSchedule": {
+      "content": 0.39999999999999997,
+      "schedule": 0,
+      "audience": 0.26666666666666666,
+      "language": 0.19999999999999998,
+      "collab": 0.13333333333333333
+    },
+    "scheduleHeavy": {
+      "content": 0.15,
+      "schedule": 0.4,
+      "audience": 0.2,
+      "language": 0.15,
+      "collab": 0.1
+    }
+  },
+  "comparisons": [
+    {
+      "queryCreatorId": "syn_0003",
+      "contentType": "gaming",
+      "jaccardVsWeightedShared": 2,
+      "noScheduleVsWeightedShared": 4,
+      "normalVsScheduleHeavyShared": 3
+    },
+    {
+      "queryCreatorId": "syn_0005",
+      "contentType": "gaming",
+      "jaccardVsWeightedShared": 2,
+      "noScheduleVsWeightedShared": 4,
+      "normalVsScheduleHeavyShared": 3
+    },
+    {
+      "queryCreatorId": "syn_0002",
+      "contentType": "irl",
+      "jaccardVsWeightedShared": 1,
+      "noScheduleVsWeightedShared": 3,
+      "normalVsScheduleHeavyShared": 3
+    },
+    {
+      "queryCreatorId": "syn_0006",
+      "contentType": "irl",
+      "jaccardVsWeightedShared": 2,
+      "noScheduleVsWeightedShared": 2,
+      "normalVsScheduleHeavyShared": 3
+    },
+    {
+      "queryCreatorId": "syn_0001",
+      "contentType": "mixed",
+      "jaccardVsWeightedShared": 0,
+      "noScheduleVsWeightedShared": 4,
+      "normalVsScheduleHeavyShared": 2
+    },
+    {
+      "queryCreatorId": "syn_0004",
+      "contentType": "mixed",
+      "jaccardVsWeightedShared": 0,
+      "noScheduleVsWeightedShared": 4,
+      "normalVsScheduleHeavyShared": 4
+    }
+  ],
+  "note": "ranking changes and runtime do not establish human recommendation relevance"
+}
