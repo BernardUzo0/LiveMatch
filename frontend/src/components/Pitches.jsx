@@ -95,7 +95,7 @@ function Pitches({ creators, currentCreatorId }) {
       setSent((previous) => [data, ...previous]);
       setMessage("");
       setSuccess("demo pitch saved successfully");
-      setActiveTab("sent");
+      setActiveTab("received");
     } catch (err) {
       setError(err.message);
     } finally {
@@ -109,8 +109,14 @@ function Pitches({ creators, currentCreatorId }) {
       creator.discoveryOptIn === true
   );
 
-  const visiblePitches = activeTab === "received" ? received : sent;
+// show all pitch activity in the inbox
+const inboxPitches = [...received, ...sent].sort(
+  (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+);
 
+// keep the sent tab separate
+const visiblePitches =
+  activeTab === "received" ? inboxPitches : sent;
   return (
     <section className="pitches" id="pitches">
       <h2>Written Collaboration Pitches</h2>
@@ -175,7 +181,7 @@ function Pitches({ creators, currentCreatorId }) {
           className={activeTab === "received" ? "active" : ""}
           onClick={() => setActiveTab("received")}
         >
-          Inbox ({received.length})
+          Inbox ({inboxPitches.length})
         </button>
         <button
           type="button"
@@ -194,12 +200,17 @@ function Pitches({ creators, currentCreatorId }) {
       <div className="pitch-list">
         {!loading && visiblePitches.map((pitch) => (
           <article className="pitch-card" key={pitch._id}>
-            <h4>
-              {activeTab === "received" ? "From: " : "To: "}
-              {creatorName(
-                activeTab === "received" ? pitch.senderId : pitch.recipientId
-              )}
-            </h4>
+
+    {/* show who sent the pitch */}
+    <h4>
+        Sent from: {creatorName(pitch.senderId)}
+    </h4>
+
+    {/* show who received the pitch */}
+    <p>
+        Sent to: {creatorName(pitch.recipientId)}
+    </p>
+
             <p>{pitch.message}</p>
             <small>{new Date(pitch.createdAt).toLocaleString()}</small>
           </article>
