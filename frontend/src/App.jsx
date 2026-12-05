@@ -1,5 +1,5 @@
-
 import { useEffect, useState } from "react";
+import Pitches from "./components/Pitches";
 
 const API_URL = "http://localhost:5000";
 
@@ -383,6 +383,12 @@ function App() {
             profiles, not validated collaboration success rates.
           </p>
         </section>
+        
+        {/* show written pitches for the selected creator */}
+        <Pitches
+          creators={creators}
+          currentCreatorId={selectedCreatorId}
+        />
 
         {/* original creator search */}
         <section className="discover">

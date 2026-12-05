@@ -1,0 +1,111 @@
+/* written pitch section */
+.pitches {
+  background: white;
+  margin: 35px 0;
+  padding: 28px;
+  border: 1px solid #e6e6ef;
+  border-radius: 12px;
+}
+
+.pitches > p {
+  color: #666;
+}
+
+/* show which demo creator is active */
+.pitch-demo-note {
+  background: #f3efff;
+  border-radius: 8px;
+  padding: 14px;
+  margin: 20px 0;
+}
+
+.pitch-demo-note p {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+
+/* pitch form fields */
+.pitch-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 650px;
+}
+
+.pitch-form label {
+  font-weight: bold;
+}
+
+.pitch-form select,
+.pitch-form textarea {
+  padding: 12px;
+  border: 1px solid #d5d5df;
+  border-radius: 8px;
+  font: inherit;
+  width: 100%;
+}
+
+.pitch-form button {
+  align-self: flex-start;
+}
+
+.pitch-form small {
+  color: #666;
+}
+
+.pitch-error {
+  color: #b42318;
+}
+
+.pitch-success {
+  color: #20694a;
+}
+
+/* received and sent tabs */
+.pitch-tabs {
+  display: flex;
+  gap: 10px;
+  margin: 28px 0 16px;
+}
+
+.pitch-tabs button {
+  background: #eae6f8;
+  color: #4b3694;
+}
+
+.pitch-tabs button.active {
+  background: #7255d4;
+  color: white;
+}
+
+/* saved pitch cards */
+.pitch-list {
+  display: grid;
+  gap: 12px;
+}
+
+.pitch-card {
+  padding: 18px;
+  border: 1px solid #e6e6ef;
+  border-radius: 10px;
+  background: #faf9ff;
+}
+
+.pitch-card h4 {
+  margin: 0 0 12px;
+}
+
+.pitch-card p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pitch-card small {
+  color: #666;
+}
+
+@media (max-width: 800px) {
+  .pitches {
+    padding: 18px;
+  }
+}
