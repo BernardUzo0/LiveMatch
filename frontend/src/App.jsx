@@ -132,6 +132,14 @@ function App() {
   // display the first 12 search results
   const visibleCreators = filteredCreators.slice(0, 12);
 
+  // open the creator profile at the top
+  const openCreatorProfile = (creator) => {
+    if (!creator) return;
+
+    setSelectedCreator(creator);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <div className="app">
       {/* main navigation */}
@@ -139,6 +147,66 @@ function App() {
         <h2>LiveMatch</h2>
         <span>Creator Collaboration Platform</span>
       </nav>
+
+{/* show the selected creator at the top */}
+{selectedCreator && (
+  <section className="top-profile container">
+    <div className="top-profile-header">
+      <div>
+        <div className="avatar">
+          {selectedCreator.displayName?.charAt(0) || "C"}
+        </div>
+
+        <h2>{selectedCreator.displayName}</h2>
+
+        <span className="tag">
+          {selectedCreator.contentType}
+        </span>
+      </div>
+
+      {/* close the creator profile */}
+      <button onClick={() => setSelectedCreator(null)}>
+        Close Profile
+      </button>
+    </div>
+
+    <p>{selectedCreator.bio || "No biography added."}</p>
+
+    {/* show creator information */}
+    <div className="top-profile-details">
+      <p>
+        <strong>Games:</strong>{" "}
+        {selectedCreator.games?.join(", ") || "None"}
+      </p>
+
+      <p>
+        <strong>IRL Interests:</strong>{" "}
+        {selectedCreator.irlTopics?.join(", ") || "None"}
+      </p>
+
+      <p>
+        <strong>Languages:</strong>{" "}
+        {selectedCreator.languages?.join(", ") || "Not set"}
+      </p>
+
+      <p>
+        <strong>Time Zone:</strong>{" "}
+        {selectedCreator.timeZone}
+      </p>
+
+      <p>
+        <strong>Collaboration Preferences:</strong>{" "}
+        {selectedCreator.collaborationPreferences?.join(", ") ||
+          "Not set"}
+      </p>
+
+      <p>
+        <strong>Availability Slots:</strong>{" "}
+        {selectedCreator.weeklyAvailability?.length || 0}
+      </p>
+    </div>
+  </section>
+)}
 
       {/* homepage heading */}
       <header className="hero">
@@ -368,7 +436,7 @@ function App() {
                     )}
 
                     <button
-                      onClick={() => setSelectedCreator(profile)}
+                      onClick={() => openCreatorProfile(profile)}
                       disabled={!profile}
                     >
                       View Profile
@@ -442,7 +510,7 @@ function App() {
               </p>
 
               <button
-                onClick={() => setSelectedCreator(creator)}
+                onClick={() => openCreatorProfile(creator)}
               >
                 View Profile
               </button>
@@ -458,40 +526,6 @@ function App() {
           <p className="results">
             Showing 12 of {filteredCreators.length} creators
           </p>
-        )}
-
-        {/* opened creator profile */}
-        {selectedCreator && (
-          <section className="profile-details">
-            <h2>{selectedCreator.displayName}</h2>
-
-            <p>{selectedCreator.bio || "No biography added."}</p>
-
-            <p>
-              <strong>Content Type:</strong>{" "}
-              {selectedCreator.contentType}
-            </p>
-
-            <p>
-              <strong>Time Zone:</strong>{" "}
-              {selectedCreator.timeZone}
-            </p>
-
-            <p>
-              <strong>Collaboration Preferences:</strong>{" "}
-              {selectedCreator.collaborationPreferences?.join(", ") ||
-                "Not set"}
-            </p>
-
-            <p>
-              <strong>Availability Slots:</strong>{" "}
-              {selectedCreator.weeklyAvailability?.length || 0}
-            </p>
-
-            <button onClick={() => setSelectedCreator(null)}>
-              Close Profile
-            </button>
-          </section>
         )}
       </main>
     </div>
