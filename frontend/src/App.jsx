@@ -219,24 +219,7 @@ function App() {
       </header>
 
       <main className="container">
-        {/* dashboard statistics */}
-        <section className="stats">
-          <div className="stat">
-            <h2>{creators.length}</h2>
-            <p>Creator Profiles</p>
-          </div>
-
-          <div className="stat">
-            <h2>2</h2>
-            <p>Ranking Methods</p>
-          </div>
-
-          <div className="stat">
-            <h2>5</h2>
-            <p>Top Recommendations</p>
-          </div>
-        </section>
-
+        
         {/* recommendation system */}
         <section className="recommendations">
           <h2>Ranked Creator Recommendations</h2>

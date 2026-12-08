@@ -123,7 +123,6 @@ const visiblePitches =
       <h2>Written Collaboration Pitches</h2>
       <p>
         Send and view test proposals between fictional creators.
-        This is a demo feature, not private messaging.
       </p>
 
       <div className="pitch-demo-note">
