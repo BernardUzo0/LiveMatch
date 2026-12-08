@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import Pitches from "./components/Pitches";
 
-const API_URL = "http://localhost:5000";
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 // change a score into a percentage
 function percentage(value) {

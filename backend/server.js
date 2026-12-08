@@ -10,7 +10,13 @@ import { recommend } from "../scripts/recommend.mjs";
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-app.use(cors({ origin: "http://localhost:5173" }));
+// allow the local and deployed frontend
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.FRONTEND_URL
+].filter(Boolean);
+
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 // use the written pitch routes
 app.use("/api/pitches", pitchesRouter);
